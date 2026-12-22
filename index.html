@@ -41,7 +41,39 @@
       background-color: var(--bg-zenith);
       position: relative;
     }
+<!-- Thẻ phát nhạc -->
+<audio id="bgMusic" src="nhac-noel.mp3" loop preload="auto"></audio>
 
+<!-- Nút bật/tắt nhạc góc dưới bên phải -->
+<button id="musicBtn" style="position:fixed;bottom:20px;right:20px;z-index:9999;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,215,0,0.6);background:rgba(15,23,42,0.75);color:#fff;font-size:14px;backdrop-filter:blur(8px);cursor:pointer;">
+  🎵 Bật nhạc
+</button>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play().then(() => btn.textContent = '🔊 Tắt nhạc').catch(() => {});
+    } else {
+      music.pause();
+      btn.textContent = '🎵 Bật nhạc';
+    }
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMusic();
+  });
+
+  // Tự động phát khi người xem chạm vào bất kỳ đâu trên màn hình lần đầu
+  document.addEventListener('click', () => {
+    if (music.paused) {
+      music.play().then(() => btn.textContent = '🔊 Tắt nhạc').catch(() => {});
+    }
+  }, { once: true });
+</script>
     body {
       display: flex;
       align-items: center;
