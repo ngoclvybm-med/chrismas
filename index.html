@@ -1039,7 +1039,7 @@
         if (e.target === wishModal) closeModal();
       });
 
-      // 4. Phát file nhạc MP3 (gắn vào nút Nhạc: Tắt/Bật có sẵn)
+      // 4. Phát file nhạc MP3 (gắn vào nút Nhạc: Tắt/Bật)
       const bgMusic = document.getElementById('bgMusic');
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
@@ -1054,26 +1054,20 @@
         }
       }
 
-      function toggleMusic() {
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (bgMusic.paused) {
-          bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+          bgMusic.play()
+            .then(() => updateMusicUI(true))
+            .catch((err) => {
+              updateMusicUI(false);
+              alert('Không phát được nhạc: ' + err.name + ' (' + err.message + ')');
+            });
         } else {
           bgMusic.pause();
           updateMusicUI(false);
         }
-      }
-
-      musicBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleMusic();
       });
-
-      // Tự động phát khi người xem chạm lần đầu vào màn hình
-      document.addEventListener('click', () => {
-        if (bgMusic.paused) {
-          bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
-        }
-      }, { once: true });
 
       // 5. Multi-Layered HTML5 Canvas (Snow + 6-Point Crystal Flakes + Golden Bokeh + Click Sparkle Bursts)
       const canvas = document.getElementById('fxCanvas');
