@@ -41,39 +41,7 @@
       background-color: var(--bg-zenith);
       position: relative;
     }
-<!-- Thẻ phát nhạc -->
-<audio id="bgMusic" src="Jingle Bells Jingle Bells 🎅 Santa’s Christmas Eve Journey  Kids Christmas Song - Tiny Tots Tv.mp3" loop preload="auto"></audio>
 
-<!-- Nút bật/tắt nhạc góc dưới bên phải -->
-<button id="musicBtn" style="position:fixed;bottom:20px;right:20px;z-index:9999;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,215,0,0.6);background:rgba(15,23,42,0.75);color:#fff;font-size:14px;backdrop-filter:blur(8px);cursor:pointer;">
-  🎵 Bật nhạc
-</button>
-
-<script>
-  const music = document.getElementById('bgMusic');
-  const btn = document.getElementById('musicBtn');
-
-  function toggleMusic() {
-    if (music.paused) {
-      music.play().then(() => btn.textContent = '🔊 Tắt nhạc').catch(() => {});
-    } else {
-      music.pause();
-      btn.textContent = '🎵 Bật nhạc';
-    }
-  }
-
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toggleMusic();
-  });
-
-  // Tự động phát khi người xem chạm vào bất kỳ đâu trên màn hình lần đầu
-  document.addEventListener('click', () => {
-    if (music.paused) {
-      music.play().then(() => btn.textContent = '🔊 Tắt nhạc').catch(() => {});
-    }
-  }, { once: true });
-</script>
     body {
       display: flex;
       align-items: center;
@@ -698,6 +666,9 @@
 </head>
 <body class="mode-blink">
 
+  <!-- Thẻ phát nhạc MP3 -->
+  <audio id="bgMusic" src="Jingle Bells Jingle Bells 🎅 Santa’s Christmas Eve Journey  Kids Christmas Song - Tiny Tots Tv.mp3" loop preload="auto"></audio>
+
   <!-- Animated Northern Lights -->
   <div class="aurora-container" aria-hidden="true">
     <div class="aurora-band aurora-1"></div>
@@ -770,9 +741,8 @@
 
         <!-- Ultra-detailed Lush Glowing SVG Christmas Tree -->
         <div class="tree-stage">
-          <svg viewBox="0 0 360 390" class="w-full h-auto" style="width:100%;height:auto;overflow:visible;" role="img" aria-label="Cây thông Noel lung linh với đèn nhấp nháy, ngôi sao vàng và hộp quà">
+          <svg viewBox="0 0 360 390" style="width:100%;height:auto;overflow:visible;" role="img" aria-label="Cây thông Noel lung linh với đèn nhấp nháy, ngôi sao vàng và hộp quà">
             <defs>
-              <!-- Soft Glow Filters -->
               <filter id="lightGlow" x="-120%" y="-120%" width="340%" height="340%">
                 <feGaussianBlur stdDeviation="3.4" result="blur" />
                 <feMerge>
@@ -789,7 +759,6 @@
                 </feMerge>
               </filter>
 
-              <!-- Evergreen Bough Depth Gradients -->
               <linearGradient id="boughDeep" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#115e42" />
                 <stop offset="100%" stop-color="#052e22" />
@@ -807,7 +776,6 @@
                 <stop offset="100%" stop-color="#15803d" />
               </linearGradient>
 
-              <!-- Gold Garland & Star Gradients -->
               <linearGradient id="goldGarland" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#b45309" />
                 <stop offset="30%" stop-color="#fde047" />
@@ -828,7 +796,6 @@
                 <stop offset="100%" stop-color="#d97706" />
               </linearGradient>
 
-              <!-- Metallic Ornament Gradients -->
               <radialGradient id="ornRuby" cx="35%" cy="30%" r="68%">
                 <stop offset="0%" stop-color="#fda4af" />
                 <stop offset="35%" stop-color="#e11d48" />
@@ -850,21 +817,18 @@
                 <stop offset="100%" stop-color="#831843" />
               </radialGradient>
 
-              <!-- Snowy Ground Mound Gradient -->
               <radialGradient id="snowMound" cx="50%" cy="30%" r="65%">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
                 <stop offset="65%" stop-color="#cbd5e1" stop-opacity="0.72" />
                 <stop offset="100%" stop-color="#94a3b8" stop-opacity="0" />
               </radialGradient>
 
-              <!-- Tree Trunk -->
               <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#3a1705" />
                 <stop offset="48%" stop-color="#78350f" />
                 <stop offset="100%" stop-color="#2e1204" />
               </linearGradient>
 
-              <!-- Gift Warm Glow -->
               <radialGradient id="treeAmbient" cx="50%" cy="55%" r="48%">
                 <stop offset="0%" stop-color="rgba(255, 215, 0, 0.22)" />
                 <stop offset="60%" stop-color="rgba(45, 212, 191, 0.08)" />
@@ -872,54 +836,37 @@
               </radialGradient>
             </defs>
 
-            <!-- Soft ambient halo behind tree -->
             <ellipse cx="180" cy="210" rx="150" ry="155" fill="url(#treeAmbient)" />
-
-            <!-- Snowy curved hillside under the tree -->
             <ellipse cx="180" cy="348" rx="145" ry="26" fill="url(#snowMound)" />
-
-            <!-- Cozy Trunk -->
             <rect x="160" y="302" width="40" height="46" rx="6" fill="url(#trunkGrad)" />
 
-            <!-- Layered Lush Evergreen Boughs (5 rich tiers) -->
-            <!-- Tier 5 (Bottom) -->
             <path d="M180 210 C138 256 80 294 42 314 Q95 330 140 318 Q180 332 220 318 Q265 330 318 314 C280 294 222 256 180 210 Z" fill="url(#boughDeep)" />
-            <!-- Tier 4 -->
             <path d="M180 164 C142 206 94 242 62 262 Q108 278 146 266 Q180 280 214 266 Q252 278 298 262 C266 242 218 206 180 164 Z" fill="url(#boughMid)" />
-            <!-- Tier 3 -->
             <path d="M180 120 C148 158 108 190 82 210 Q122 224 152 214 Q180 226 208 214 Q238 224 278 210 C252 190 212 158 180 120 Z" fill="url(#boughLush)" />
-            <!-- Tier 2 -->
             <path d="M180 80 C156 112 126 138 106 156 Q138 168 160 160 Q180 170 200 160 Q222 168 254 156 C234 138 204 112 180 80 Z" fill="url(#boughMid)" />
-            <!-- Tier 1 (Top) -->
             <path d="M180 42 C164 68 144 92 128 108 Q154 118 180 112 Q206 118 232 108 C216 92 196 68 180 42 Z" fill="url(#boughTop)" />
 
-            <!-- Frost / Snow-Dusted Tips -->
             <path d="M48 313 Q95 327 140 316 Q180 329 220 316 Q265 327 312 313 L303 306 Q260 318 220 309 Q180 320 140 309 Q100 318 57 306 Z" fill="rgba(241,245,249,0.28)" />
             <path d="M68 261 Q110 274 146 263 Q180 275 214 263 Q250 274 292 261 L284 254 Q246 265 214 256 Q180 266 146 256 Q114 265 76 254 Z" fill="rgba(241,245,249,0.26)" />
             <path d="M88 209 Q124 221 152 211 Q180 222 208 211 Q236 221 272 209 L265 203 Q232 213 208 204 Q180 214 152 204 Q128 213 95 203 Z" fill="rgba(241,245,249,0.24)" />
             <path d="M112 155 Q140 165 160 158 Q180 166 200 158 Q220 165 248 155 L242 149 Q218 158 200 152 Q180 159 160 152 Q142 158 118 149 Z" fill="rgba(241,245,249,0.24)" />
 
-            <!-- Shimmering Gold Tinsel Garlands -->
             <path d="M142 96 Q180 116 218 96" fill="none" stroke="url(#goldGarland)" stroke-width="2.4" class="tinsel-shimmer" stroke-linecap="round" />
             <path d="M116 148 Q180 178 244 148" fill="none" stroke="url(#goldGarland)" stroke-width="2.8" class="tinsel-shimmer" stroke-linecap="round" />
             <path d="M92 202 Q180 242 268 202" fill="none" stroke="url(#goldGarland)" stroke-width="3" class="tinsel-shimmer" stroke-linecap="round" />
             <path d="M68 256 Q180 306 292 256" fill="none" stroke="url(#goldGarland)" stroke-width="3.2" class="tinsel-shimmer" stroke-linecap="round" />
 
-            <!-- Abundant Glowing Fairy Lights with Halos -->
             <g filter="url(#lightGlow)">
-              <!-- Tier 1 -->
               <circle class="svg-light svg-light-a" cx="156" cy="96" r="4" fill="#ffe066" style="--d:1.3s;--dl:0s;" />
               <circle class="svg-light svg-light-b" cx="180" cy="106" r="4.2" fill="#ff5566" style="--d:1.6s;--dl:0.3s;" />
               <circle class="svg-light svg-light-c" cx="204" cy="96" r="4" fill="#38bdf8" style="--d:1.4s;--dl:0.5s;" />
 
-              <!-- Tier 2 -->
               <circle class="svg-light svg-light-c" cx="128" cy="144" r="4.2" fill="#fff7db" style="--d:1.7s;--dl:0.2s;" />
               <circle class="svg-light svg-light-a" cx="154" cy="156" r="4.4" fill="#4ade80" style="--d:1.5s;--dl:0.6s;" />
               <circle class="svg-light svg-light-b" cx="182" cy="162" r="4.5" fill="#ffe066" style="--d:1.2s;--dl:0.1s;" />
               <circle class="svg-light svg-light-c" cx="210" cy="156" r="4.3" fill="#ff5566" style="--d:1.8s;--dl:0.4s;" />
               <circle class="svg-light svg-light-a" cx="234" cy="144" r="4.1" fill="#38bdf8" style="--d:1.4s;--dl:0.8s;" />
 
-              <!-- Tier 3 -->
               <circle class="svg-light svg-light-b" cx="104" cy="198" r="4.4" fill="#ff5566" style="--d:1.6s;--dl:0.2s;" />
               <circle class="svg-light svg-light-c" cx="132" cy="212" r="4.5" fill="#ffe066" style="--d:1.3s;--dl:0.5s;" />
               <circle class="svg-light svg-light-a" cx="164" cy="220" r="4.6" fill="#38bdf8" style="--d:1.5s;--dl:0.1s;" />
@@ -927,7 +874,6 @@
               <circle class="svg-light svg-light-c" cx="228" cy="212" r="4.5" fill="#4ade80" style="--d:1.4s;--dl:0.7s;" />
               <circle class="svg-light svg-light-a" cx="256" cy="198" r="4.4" fill="#ffe066" style="--d:1.8s;--dl:0.3s;" />
 
-              <!-- Tier 4 -->
               <circle class="svg-light svg-light-a" cx="82" cy="252" r="4.6" fill="#38bdf8" style="--d:1.5s;--dl:0.4s;" />
               <circle class="svg-light svg-light-b" cx="114" cy="268" r="4.6" fill="#fff7db" style="--d:1.3s;--dl:0.2s;" />
               <circle class="svg-light svg-light-c" cx="148" cy="278" r="4.8" fill="#ff5566" style="--d:1.7s;--dl:0.6s;" />
@@ -937,41 +883,29 @@
               <circle class="svg-light svg-light-a" cx="278" cy="252" r="4.6" fill="#ff5566" style="--d:1.8s;--dl:0.7s;" />
             </g>
 
-            <!-- Glossy Metallic Ornaments with Specular Highlights -->
             <g>
-              <!-- Ruby Red -->
               <circle cx="176" cy="130" r="8.5" fill="url(#ornRuby)" />
               <ellipse cx="173" cy="127" rx="2.6" ry="1.8" fill="rgba(255,255,255,0.75)" transform="rotate(-25 173 127)" />
-              <!-- Champagne Gold -->
               <circle cx="142" cy="184" r="9.5" fill="url(#ornGold)" />
               <ellipse cx="139" cy="180" rx="2.8" ry="2" fill="rgba(255,255,255,0.8)" transform="rotate(-25 139 180)" />
-              <!-- Sapphire Blue -->
               <circle cx="218" cy="182" r="9" fill="url(#ornSapphire)" />
               <ellipse cx="215" cy="179" rx="2.6" ry="1.8" fill="rgba(255,255,255,0.8)" transform="rotate(-25 215 179)" />
-              <!-- Rose Gold -->
               <circle cx="122" cy="242" r="9.5" fill="url(#ornRose)" />
               <ellipse cx="119" cy="239" rx="2.8" ry="2" fill="rgba(255,255,255,0.8)" transform="rotate(-25 119 239)" />
-              <!-- Ruby Red -->
               <circle cx="180" cy="246" r="10.5" fill="url(#ornRuby)" />
               <ellipse cx="176" cy="242" rx="3.2" ry="2.2" fill="rgba(255,255,255,0.8)" transform="rotate(-25 176 242)" />
-              <!-- Champagne Gold -->
               <circle cx="242" cy="240" r="9.5" fill="url(#ornGold)" />
               <ellipse cx="239" cy="236" rx="2.8" ry="2" fill="rgba(255,255,255,0.8)" transform="rotate(-25 239 236)" />
-              <!-- Sapphire Blue -->
               <circle cx="96" cy="296" r="9" fill="url(#ornSapphire)" />
               <ellipse cx="93" cy="293" rx="2.6" ry="1.8" fill="rgba(255,255,255,0.8)" transform="rotate(-25 93 293)" />
-              <!-- Rose Gold -->
               <circle cx="264" cy="295" r="9" fill="url(#ornRose)" />
               <ellipse cx="261" cy="292" rx="2.6" ry="1.8" fill="rgba(255,255,255,0.8)" transform="rotate(-25 261 292)" />
-              <!-- Champagne Gold Center-Bottom -->
               <circle cx="152" cy="302" r="8.5" fill="url(#ornGold)" />
               <ellipse cx="149" cy="299" rx="2.4" ry="1.6" fill="rgba(255,255,255,0.8)" transform="rotate(-25 149 299)" />
-              <!-- Ruby Red Center-Right -->
               <circle cx="212" cy="302" r="8.5" fill="url(#ornRuby)" />
               <ellipse cx="209" cy="299" rx="2.4" ry="1.6" fill="rgba(255,255,255,0.8)" transform="rotate(-25 209 299)" />
             </g>
 
-            <!-- Radiant Star Topper with Rotating Rays & Lens Flare -->
             <circle cx="180" cy="44" r="46" fill="url(#starFlare)" />
             <g class="star-rays" opacity="0.72">
               <line x1="180" y1="2" x2="180" y2="86" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round" />
@@ -986,15 +920,12 @@
                 stroke="#fffbeb"
                 stroke-width="1.2"
               />
-              <!-- Inner 3D facet -->
               <polygon
                 points="180,14 180,44 193,49 188,33"
                 fill="rgba(255,255,255,0.45)"
               />
             </g>
 
-            <!-- Luxury Ribbon-Wrapped Gift Boxes -->
-            <!-- Ruby Gift Box (Left) -->
             <g class="gift-box">
               <rect x="78" y="316" width="54" height="40" rx="5" fill="#b91c1c" />
               <rect x="74" y="310" width="62" height="11" rx="3" fill="#ef4444" />
@@ -1003,7 +934,6 @@
               <path d="M105 310 C94 295, 86 303, 105 310 C124 295, 116 303, 105 310 Z" fill="#fef08a" />
             </g>
 
-            <!-- Sapphire Gift Box (Right) -->
             <g class="gift-box">
               <rect x="224" y="318" width="56" height="38" rx="5" fill="#1d4ed8" />
               <rect x="220" y="312" width="64" height="11" rx="3" fill="#3b82f6" />
@@ -1011,7 +941,6 @@
               <path d="M252 312 C240 298, 232 306, 252 312 C272 298, 264 306, 252 312 Z" fill="#fecdd3" />
             </g>
 
-            <!-- Emerald & Gold Gift Box (Center Front) -->
             <g class="gift-box">
               <rect x="148" y="330" width="44" height="32" rx="4" fill="#047857" />
               <rect x="145" y="325" width="50" height="9" rx="3" fill="#10b981" />
@@ -1035,7 +964,7 @@
           </button>
         </div>
 
-        <p class="hint-text">Chạm hoặc click bất kỳ đâu trên thiệp để bắn pháo sao lấp lánh ✨</p>
+        <p class="hint-text">Chạm hoặc click bất kỳ đâu trên thiệp để bắn pháo sao & bật nhạc ✨</p>
       </div>
     </main>
   </div>
@@ -1110,88 +1039,41 @@
         if (e.target === wishModal) closeModal();
       });
 
-      // 4. Web Audio API Music-Box "Jingle Bells" Synthesizer
+      // 4. Phát file nhạc MP3 (gắn vào nút Nhạc: Tắt/Bật có sẵn)
+      const bgMusic = document.getElementById('bgMusic');
       const musicBtn = document.getElementById('musicBtn');
       const musicLabel = document.getElementById('musicLabel');
-      let audioCtx = null;
-      let isPlaying = false;
-      let melodyTimer = null;
 
-      // Notes in Hz
-      const N = {
-        E5: 659.25, G5: 783.99, C5: 523.25, D5: 587.33,
-        F5: 698.46, R: 0
-      };
-      // [note, durationBeats]
-      const jingleBells = [
-        [N.E5, 1], [N.E5, 1], [N.E5, 2],
-        [N.E5, 1], [N.E5, 1], [N.E5, 2],
-        [N.E5, 1], [N.G5, 1], [N.C5, 1.5], [N.D5, 0.5], [N.E5, 4],
-        [N.F5, 1], [N.F5, 1], [N.F5, 1.5], [N.F5, 0.5],
-        [N.F5, 1], [N.E5, 1], [N.E5, 1], [N.E5, 0.5], [N.E5, 0.5],
-        [N.E5, 1], [N.D5, 1], [N.D5, 1], [N.E5, 1],
-        [N.D5, 2], [N.G5, 2]
-      ];
-      let noteIdx = 0;
-
-      const playBellNote = (freq, durationSec) => {
-        if (!audioCtx || freq === 0) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const overtone = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        overtone.type = 'triangle';
-        overtone.frequency.setValueAtTime(freq * 2, now);
-
-        const overtoneGain = audioCtx.createGain();
-        overtoneGain.gain.setValueAtTime(0.06, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 1.45);
-
-        osc.connect(gain);
-        overtone.connect(overtoneGain);
-        overtoneGain.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + durationSec * 1.5);
-        overtone.stop(now + durationSec * 1.5);
-      };
-
-      const stepMelody = () => {
-        if (!isPlaying) return;
-        const [freq, beats] = jingleBells[noteIdx];
-        const beatMs = 310;
-        const durMs = beats * beatMs;
-        playBellNote(freq, durMs / 1000);
-        noteIdx = (noteIdx + 1) % jingleBells.length;
-        melodyTimer = setTimeout(stepMelody, durMs);
-      };
-
-      musicBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        isPlaying = !isPlaying;
-        if (isPlaying) {
-          if (!audioCtx) {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContext();
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+      function updateMusicUI(playing) {
+        if (playing) {
           musicBtn.classList.add('playing');
           musicLabel.textContent = 'Nhạc: Bật';
-          stepMelody();
         } else {
           musicBtn.classList.remove('playing');
           musicLabel.textContent = 'Nhạc: Tắt';
-          if (melodyTimer) clearTimeout(melodyTimer);
         }
+      }
+
+      function toggleMusic() {
+        if (bgMusic.paused) {
+          bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+        } else {
+          bgMusic.pause();
+          updateMusicUI(false);
+        }
+      }
+
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
       });
+
+      // Tự động phát khi người xem chạm lần đầu vào màn hình
+      document.addEventListener('click', () => {
+        if (bgMusic.paused) {
+          bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+        }
+      }, { once: true });
 
       // 5. Multi-Layered HTML5 Canvas (Snow + 6-Point Crystal Flakes + Golden Bokeh + Click Sparkle Bursts)
       const canvas = document.getElementById('fxCanvas');
@@ -1204,7 +1086,7 @@
 
       const createSnowflake = (initial = false) => {
         const isCrystal = Math.random() < 0.16;
-        const layer = Math.random(); // 0 = far, 1 = close
+        const layer = Math.random();
         return {
           x: Math.random() * width,
           y: initial ? Math.random() * height : -18,
@@ -1260,7 +1142,6 @@
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.lineTo(0, -r);
-          // Delicate side branches
           ctx.moveTo(0, -r * 0.58);
           ctx.lineTo(-r * 0.28, -r * 0.8);
           ctx.moveTo(0, -r * 0.58);
@@ -1311,7 +1192,6 @@
         }
       };
 
-      // Interactive click/tap anywhere on the card/page to burst sparkles
       document.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button')) return;
         spawnSparkleBurst(e.clientX, e.clientY, 20);
@@ -1320,7 +1200,6 @@
       const animate = () => {
         ctx.clearRect(0, 0, width, height);
 
-        // 1. Floating Golden Bokeh / Fairy Dust
         for (let i = 0; i < bokehs.length; i++) {
           const b = bokehs[i];
           b.y += b.speedY;
@@ -1344,7 +1223,6 @@
           ctx.fill();
         }
 
-        // 2. Layered Falling Snow & Crystal Flakes
         for (let i = 0; i < snowflakes.length; i++) {
           const f = snowflakes[i];
           f.sway += f.swaySpeed;
@@ -1369,12 +1247,11 @@
           }
         }
 
-        // 3. Interactive Click Sparkle Bursts
         for (let i = bursts.length - 1; i >= 0; i--) {
           const p = bursts[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.05; // gentle gravity
+          p.vy += 0.05;
           p.vx *= 0.985;
           p.life -= p.decay;
 
